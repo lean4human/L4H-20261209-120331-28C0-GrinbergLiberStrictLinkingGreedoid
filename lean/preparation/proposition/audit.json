@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A root with no children has no edges. A path from an immediate leaf child crosses its own parent edge, as detected by the zeroth parent iterate.",
+      "clause": "rooted-tree-and-leaf-ground-set",
+      "conclusion": "The filtered cardinality counts exactly the elements of the selected set whose image lies in the descendants of the given edge.",
+      "definitions": "The root is fixed and every vertex reaches it. Each non-root vertex gives its parent edge, and the iterate reaching that vertex detects the corresponding edge on the root-to-leaf path.",
+      "dependencies": "Mathlib function iterates and finite filtering express the root path and descendant count. Connectedness and acyclicity follow from the parent conditions on the finite vertex type.",
+      "hypotheses": "The parent conditions rule out non-root cycles and connect all vertices to the root. The embedding gives an arbitrary subset of leaves, with injectivity preserving subset cardinalities.",
+      "nonvacuity": "Example 1.2 realizes the hypotheses with seven vertices and the four distinct leaves a, b, c and d as the entire chosen ground set.",
+      "quantifiers": "The target ranges over all finite vertex and ground types, all rooted trees on the vertex type, and all embeddings whose images are leaves.",
+      "scope_and_credit": "This is the setup of Grinberg and Liber on page 3. Their leaf set is an arbitrary subset and their descendant notation also covers vertices where used elsewhere in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge with zero or one chosen descendant has no interior index to check. At the largest admissible j the argument j+1 remains inside the edge's interval.",
+      "clause": "ordered-values-and-discrete-concavity",
+      "conclusion": "The displayed nondecreasing differences enforce discrete concavity at all required indices, and a function defined on the finite interval can be extended arbitrarily beyond it.",
+      "definitions": "The first difference is phi_e(j−1) minus phi_e(j). The next difference is phi_e(j) minus phi_e(j+1), in the same sign convention as equation (1).",
+      "dependencies": "AddCommGroup supplies subtraction and LinearOrder supplies totality. The separate translation premise supplies the order compatibility required by the paper.",
+      "hypotheses": "The additive group and linear order are linked by the universal translation inequality. The upper bound given by the count with the full ground set is exactly |X(e)|.",
+      "nonvacuity": "In the paper's example the root edges use min(j,1), with differences −1 and 0, and the four leaf edges use constant zero contributions.",
+      "quantifiers": "The statement quantifies every totally ordered abelian value group, then an entire family of edge functions, and requires the inequality at every interior index for every edge.",
+      "scope_and_credit": "The assumptions implement equation (1) and the ordered abelian group paragraph of Section 1 on page 3, including value groups beyond the integers and reals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and full set are the sole subsets of their respective sizes. When the ground set is empty these two cases coincide.",
+      "clause": "edge-sum-and-cardinality-wise-maximization",
+      "conclusion": "The inequality places the selected score above or equal to every competitor of the same size, retaining all tied maximizers in M_phi.",
+      "definitions": "GrinbergLiber.score adds one value per non-root vertex, indexing every edge once and evaluating its contribution on the selected descendant count from equation (2).",
+      "dependencies": "The definition uses the finite sum and filtered cardinality from Mathlib. Strictly increasing transformations within a cardinality preserve the inequalities by equation (4).",
+      "hypotheses": "The descendant count on a selected subset is bounded by the count on the full ground set, so every evaluation is inside the edge function's prescribed interval.",
+      "nonvacuity": "The four-leaf example scores a cross-group pair at 2 and a same-group pair at 1. All triples meet both groups and tie at the maximal score 2.",
+      "quantifiers": "For each selected subset the universal comparison ranges over all ground subsets with exactly that same cardinality.",
+      "scope_and_credit": "Equations (2) and (4) and the definition of M_phi are from Section 1 on pages 3–4. Example 1.2 computes the layers used by the later obstruction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A linkage from the whole ground set forces at least that many terminals, and list distinctness forces exactly that many. On an empty ground set the terminal list is empty.",
+      "clause": "one-strict-representation-for-all-layers",
+      "conclusion": "The biconditional requires every maximizer to have a linkage and every linkable set to maximize. The target is the affirmative answer to Question 6.1.",
+      "definitions": "The relation X → X → Prop gives the arcs on precisely the chosen leaf type. The ordered list has distinct entries from that type, as required by terminals.Nodup.",
+      "dependencies": "Question 6.1 points to Korte, Lovász and Schrader, Section IV.2.15. The archived dossier records supporting excerpts on pages 53 and 137 and notes that the complete typeset pages were unavailable.",
+      "hypotheses": "The frozen proposition uses only the setup hypotheses from Section 1. Its graph has the whole ground type as vertex set, with isolated vertices allowed. Loops can be removed because simple paths use adjacent distinct vertices.",
+      "nonvacuity": "For the four-leaf layers, the first two terminals must form a cross-group pair since they link to themselves, while the same representation must make every triple feasible.",
+      "quantifiers": "The pair of witnesses is chosen after the tree, ground set and functions, and before quantifying over the selected set. The same arc relation and list thus serve every layer.",
+      "scope_and_credit": "Grinberg and Liber ask Question 6.1. Their rational matrix result and the neighboring plabic-network discussion have their own scopes. The pinned TrureTuring dossier records the obstruction to the strict question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty path family witnesses the empty linkage. A one-vertex list represents a zero-edge path and that vertex still appears in the flattened list.",
+      "clause": "ordered-prefix-vertex-disjoint-linkage",
+      "conclusion": "IsChain checks that consecutive vertices follow arcs from the selected starts toward the prescribed endpoints. An ordinary disjoint linkage yields such a list by ordering paths by their terminals.",
+      "definitions": "Forall₂ identifies one path for each prefix endpoint. The last-element test forces each path to be nonempty. Flattened nodup ensures simplicity, distinct starts and full vertex-disjointness, including endpoints.",
+      "dependencies": "List.take, List.Forall₂, List.IsChain, head?, getLast? and flattened nodup express the ordered prefix and path conditions. The cited linking-greedoid convention is documented in the archived dossier.",
+      "hypotheses": "The explicit length inequality prevents take from silently truncating the requested prefix. Terminal distinctness is imposed by the surrounding graph witness.",
+      "nonvacuity": "The first k terminals link by their one-vertex paths. In a triple linkage, the paths ending at two shared vertices consume those vertices, imposing the restriction used in the four-leaf argument.",
+      "quantifiers": "For a fixed digraph, list and selected set, a linkage exists exactly when there is a list of paths whose heads form the selected set and whose endpoints match the ordered prefix.",
+      "scope_and_credit": "The frozen manuscript expands the directed node-disjoint linkage cited in Question 6.1. Path order is a presentation of the endpoint bijection and places no order on the selected set.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e19d67a01ef937b150cd696c6aa5b16ca3dbd04e190a91ef49b6de6040bf1c6",
+  "repository": "lean4human/L4H-20261209-120331-28C0-GrinbergLiberStrictLinkingGreedoid",
+  "reviewer_operation": "site-review-oqvr2In5pTDSckkkbL6U06m2_GCFUJIb6tF7w3IssaI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the fixed arXiv v1 paper on pages 3–6 and 32 with the exact frozen manuscript and Lean file. The universal direction preserves the finite rooted tree, arbitrary subset of leaves, ordered value group, discrete concavity and the full score comparison at equal cardinalities. Values outside an edge's descendant interval are irrelevant. One arc relation on the ground type and one terminal list are chosen before the quantifier over selected subsets. The linkage definition enforces distinct endpoints, vertex-disjoint simple directed paths, and the empty and singleton path conventions. The paper cites the textbook definition. The pinned dossier records excerpt support for the full-vertex interpretation and the complete typeset textbook pages remain unverified. Grinberg and Liber posed the question and supplied Example 1.2, whose argument in the paper addresses totally nonnegative matrices. The TrureTuring dossier supplies the separate strict-linkage obstruction.",
+  "source_digest": "a8818e02a25fc608933d87f4636287a6789a291a5ec05268f60620f1316b5683",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite rooted tree with root $r$, let $X$ be any subset of its leaves, and let $X(e)$ be the leaves in $X$ whose path from $r$ traverses the edge $e$.",
+      "id": "rooted-tree-and-leaf-ground-set",
+      "lean_fragment": "∀ (tree : GrinbergLiber.RootedTree V) (leaf : X ↪ V),\n        (∀ x, GrinbergLiber.IsLeaf tree (leaf x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order on $\\Gamma$ is invariant under translation. Discrete concavity means $\\phi_e(j-1)-\\phi_e(j)\\le\\phi_e(j)-\\phi_e(j+1)$ for $1\\le j<|X(e)|$.",
+      "id": "ordered-values-and-discrete-concavity",
+      "lean_fragment": "(∀ (e : GrinbergLiber.Edge tree) (j : ℕ),\n            1 ≤ j → j < GrinbergLiber.descendantCount tree leaf e Finset.univ →\n              φ e (j - 1) - φ e j ≤ φ e j - φ e (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Psi_\\phi(Y)=\\sum_{e\\in E(T)}\\phi_e(|Y\\cap X(e)|).$$\nLet $\\mathcal M_\\phi$ consist of the subsets $Y\\subseteq X$ that maximize $\\Psi_\\phi$ among all subsets of size $|Y|$.",
+      "id": "edge-sum-and-cardinality-wise-maximization",
+      "lean_fragment": "(∀ other : Finset X, other.card = selected.card →\n                GrinbergLiber.score tree leaf φ other ≤ GrinbergLiber.score tree leaf φ selected)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a digraph with vertex set exactly $X$ and an ordered list of distinct terminals such that, for every $Y\\subseteq X$, membership in $\\mathcal M_\\phi$ is equivalent to the existence of a linkage from $Y$ onto the first $|Y|$ terminals?",
+      "id": "one-strict-representation-for-all-layers",
+      "lean_fragment": "∃ (arc : X → X → Prop) (terminals : List X), terminals.Nodup ∧\n            ∀ selected : Finset X,\n              (∀ other : Finset X, other.card = selected.card →\n                GrinbergLiber.score tree leaf φ other ≤ GrinbergLiber.score tree leaf φ selected) ↔\n              GrinbergLiber.HasLinkage arc terminals selected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linkage for a $k$-element set requires at least $k$ terminals. Its simple directed paths start at the $k$ distinct elements of the set, end bijectively at the first $k$ terminals, and are pairwise vertex-disjoint. A path of length zero occupies its vertex. The empty set uses the empty linkage.",
+      "id": "ordered-prefix-vertex-disjoint-linkage",
+      "lean_fragment": "selected.card ≤ terminals.length ∧\n    ∃ paths : List (List X),\n      paths.flatten.Nodup ∧\n      (∀ x, (∃ path ∈ paths, path.head? = some x) ↔ x ∈ selected) ∧\n      List.Forall₂ (fun path terminal => path.IsChain arc ∧ path.getLast? = some terminal)\n        paths (terminals.take selected.card)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26c3bb0434c63c75aa43a309a36116cf7c5b9e27",
+  "reading": {
+    "en": {
+      "contribution": "The target quantifies over the full finite rooted-tree setup and asks for an exact representation of every layer by one digraph on the chosen leaves and one ordered terminal list.",
+      "credit": "Darij Grinberg and Benjamin Liber posed Question 6.1 and give the four-leaf instance in Example 1.2. The pinned TrureTuring dossier records the strict-linkage obstruction and cites a formal refutation of the four-leaf claim.",
+      "motivation": "Question 6.1 asks whether the cardinality layers of phylogenetic maximizers have a common representation by ordered, vertex-disjoint directed linkages.",
+      "statement": "Let $T$ be a finite rooted tree with root $r$, let $X$ be any subset of its leaves, and let $X(e)$ be the leaves in $X$ whose path from $r$ traverses the edge $e$. Let $\\Gamma$ be a totally ordered abelian group. For each edge $e$, take a discretely concave function $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$. For $Y\\subseteq X$ set\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E(T)}\\phi_e(|Y\\cap X(e)|).$$\nLet $\\mathcal M_\\phi$ consist of the subsets $Y\\subseteq X$ that maximize $\\Psi_\\phi$ among all subsets of size $|Y|$. Is $\\mathcal M_\\phi$ always a linking greedoid in the sense of Korte, Lovász and Schrader? That is, is there a digraph with vertex set exactly $X$ and an ordered list of distinct terminals such that, for every $Y\\subseteq X$, membership in $\\mathcal M_\\phi$ is equivalent to the existence of a linkage from $Y$ onto the first $|Y|$ terminals?",
+      "title": "Are concave phylogenetic maximizers a strict linking greedoid? (Grinberg–Liber, Question 6.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标涵盖原文的有限有根树、任选叶集及离散凹边函数，并要求一个以所选叶集为顶点集的有向图和一份终点列表同时精确表示所有基数层。",
+      "credit": "Darij Grinberg 与 Benjamin Liber 提出问题 6.1，并在例 1.2 给出四叶实例。固定的 TrureTuring 档案记载了严格连结的障碍，并指向四叶命题的形式化否证。",
+      "motivation": "问题 6.1 询问，能否用同一个有向图和按序取用的终点，以两两顶点不交的路径表示系统发育函数在各基数层的全部最大化集合。",
+      "statement": "设 $T$ 是以 $r$ 为根的有限有根树，$X$ 是其叶集的任意子集，$X(e)$ 是 $X$ 中从根出发的路径经过边 $e$ 的叶。设 $\\Gamma$ 是全序阿贝尔群。对每条边 $e$，取离散凹函数 $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$。对 $Y\\subseteq X$ 定义\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E(T)}\\phi_e(|Y\\cap X(e)|).$$\n令 $\\mathcal M_\\phi$ 由在所有同基数子集中使 $\\Psi_\\phi$ 取最大值的 $Y\\subseteq X$ 组成。$\\mathcal M_\\phi$ 是否总是 Korte、Lovász 和 Schrader 意义下的连结贪婪拟阵？即，是否存在顶点集恰为 $X$ 的有向图及一个由互异终点组成的有序列表，使得对每个 $Y\\subseteq X$，$Y$ 属于 $\\mathcal M_\\phi$ 当且仅当存在从 $Y$ 到列表前 $|Y|$ 个终点的连结？",
+      "title": "凹系统发育函数的最大化集合是否构成严格连结贪婪拟阵？（Grinberg–Liber 问题 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120331-28C0-GrinbergLiberStrictLinkingGreedoid",
+  "review_scope": {
+    "boundary_cases": "Branches without chosen leaves contribute phi_e(0) and impose no interior inequalities. The empty set has the empty linkage. The full set is always a maximizer and forces the distinct terminal list to enumerate the ground set in any representation.",
+    "correspondence": {
+      "conclusion": "For each admissible instance, one digraph on the entire ground set and one distinct ordered terminal list must yield an if and only if between maximization and linkage for every subset.",
+      "correspondence": "Orienting a tree toward its root gives exactly the parent description. The chosen-leaf embedding identifies each finite subset with its image, the bounded score ignores extensions of the edge functions, and paths ordered by their endpoints witness precisely the directed linkages to the terminal prefix.",
+      "definitions": "The finite parent map represents the rooted tree. Non-root vertices index edges, iterates count the chosen descendants, and score adds their edge contributions. Linkages use directed paths on the chosen leaves and the appropriate terminal prefix.",
+      "hypotheses": "The vertex and ground types are finite. The ground type embeds in the tree leaves. The value group is totally ordered compatibly with translation, and each edge function satisfies (1) at every interior count of its descendant interval.",
+      "reviewer": "site-review-oqvr2In5pTDSckkkbL6U06m2_GCFUJIb6tF7w3IssaI",
+      "scope": "This covers the strict same-ground-set representation in Question 6.1. The separate plabic-network questions and the field bounds in Question 6.2 concern other representations. Theorem 1.1 supplies rational positive matrices.",
+      "source_statement": "Grinberg and Liber ask whether the entire family M_phi is a linking greedoid in arXiv:2612.02365v1, Section 6, Question 6.1, page 32. Section 1, pages 3–4, supplies the setup and equations (1)–(2)."
+    },
+    "dependencies": "The target uses the frozen Mathlib imports for finite sums, finite types, lists and iterates. The full-vertex convention is supported by the pinned dossier's record of excerpts from Korte, Lovász and Schrader, pages 53 and 137. The complete typeset textbook sections were unavailable during review.",
+    "domains": "The source has finite rooted trees, arbitrary chosen leaf subsets and totally ordered abelian values. Finite vertex and ground types, a leaf embedding and a translation-invariant linear order preserve those domains.",
+    "nonvacuity": "The paper's Example 1.2 gives an admissible integer-valued four-leaf instance. Its same-group pairs fail to maximize and all triples maximize. The layers therefore impose substantive conditions on a common terminal order and arc relation.",
+    "preparer": "site-publication-26c3bb0434c63c75aa43a309a36116cf7c5b9e27",
+    "reviewer": "site-review-oqvr2In5pTDSckkkbL6U06m2_GCFUJIb6tF7w3IssaI",
+    "source_sha256": "a8818e02a25fc608933d87f4636287a6789a291a5ec05268f60620f1316b5683",
+    "target_digest": "6f761bd740ebed48f5f3875e5758816786e9d065b5450749fbd52eb0f64a7199"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darij Grinberg",
+      "Benjamin Liber"
+    ],
+    "locator": "arXiv:2612.02365v1, §6, Question 6.1, p. 32. Setup and equations (1)–(2), pp. 3–4. Example 1.2, pp. 5–6.",
+    "path": "README.md",
+    "prior_credit": "Grinberg and Liber posed Question 6.1 and provide the four-leaf instance in Example 1.2. The strict-linkage obstruction using that instance is recorded in the Omega Institute’s TrureTuring dossier at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "26c3bb0434c63c75aa43a309a36116cf7c5b9e27",
+    "sha256": "a8818e02a25fc608933d87f4636287a6789a291a5ec05268f60620f1316b5683"
+  },
+  "source_digest": "a8818e02a25fc608933d87f4636287a6789a291a5ec05268f60620f1316b5683",
+  "sources": {
+    "README.md": {
+      "sha256": "a8818e02a25fc608933d87f4636287a6789a291a5ec05268f60620f1316b5683"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.Basic\nimport Mathlib.Data.List.Defs\nimport Mathlib.Logic.Function.Iterate\n\nopen scoped BigOperators\n\nuniverse u v w\n\n/-- Orient each tree edge toward the root. The root is fixed by the parent map. -/\nstructure GrinbergLiber.RootedTree (V : Type u) where\n  root : V\n  parent : V → V\n  parent_root : parent root = root\n  reaches_root : ∀ x, ∃ n : ℕ, parent^[n] x = root\n\n/-- The non-root endpoint uniquely specifies an edge. -/\nabbrev GrinbergLiber.Edge {V : Type u} (tree : GrinbergLiber.RootedTree V) :=\n  {x : V // x ≠ tree.root}\n\ndef GrinbergLiber.IsLeaf {V : Type u} (tree : GrinbergLiber.RootedTree V) (x : V) :\n    Prop :=\n  ∀ y, y ≠ tree.root → tree.parent y ≠ x\n\n/-- Count selected leaves whose path to the root crosses the specified edge. -/\nnoncomputable def GrinbergLiber.descendantCount {V : Type u} {X : Type v}\n    (tree : GrinbergLiber.RootedTree V) (leaf : X ↪ V)\n    (e : GrinbergLiber.Edge tree) (selected : Finset X) : ℕ := by\n  classical\n  exact (selected.filter fun x => ∃ n : ℕ, tree.parent^[n] (leaf x) = e.val).card\n\nnoncomputable def GrinbergLiber.score {V : Type u} {X : Type v} {Γ : Type w}\n    [Fintype V] [AddCommGroup Γ] (tree : GrinbergLiber.RootedTree V) (leaf : X ↪ V)\n    (φ : GrinbergLiber.Edge tree → ℕ → Γ) (selected : Finset X) : Γ := by\n  classical\n  exact ∑ e : GrinbergLiber.Edge tree, φ e (GrinbergLiber.descendantCount tree leaf e selected)\n\n/-- A family of paths with the prescribed starts and ordered terminal prefix.\nThe flattened vertex list is nodup, so each path is simple and paths are mutually disjoint. -/\ndef GrinbergLiber.HasLinkage {X : Type v} (arc : X → X → Prop)\n    (terminals : List X) (selected : Finset X) : Prop :=\n  selected.card ≤ terminals.length ∧\n    ∃ paths : List (List X),\n      paths.flatten.Nodup ∧\n      (∀ x, (∃ path ∈ paths, path.head? = some x) ↔ x ∈ selected) ∧\n      List.Forall₂ (fun path terminal => path.IsChain arc ∧ path.getLast? = some terminal)\n        paths (terminals.take selected.card)\n\n/-- Grinberg and Liber, Question 6.1, with the digraph on the leaf ground set itself. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (V : Type u) [Fintype V] (X : Type v) [Fintype X]\n      (Γ : Type w) [AddCommGroup Γ] [LinearOrder Γ],\n      (∀ a b c : Γ, a ≤ b → a + c ≤ b + c) →\n      ∀ (tree : GrinbergLiber.RootedTree V) (leaf : X ↪ V),\n        (∀ x, GrinbergLiber.IsLeaf tree (leaf x)) →\n        ∀ (φ : GrinbergLiber.Edge tree → ℕ → Γ),\n          (∀ (e : GrinbergLiber.Edge tree) (j : ℕ),\n            1 ≤ j → j < GrinbergLiber.descendantCount tree leaf e Finset.univ →\n              φ e (j - 1) - φ e j ≤ φ e j - φ e (j + 1)) →\n          ∃ (arc : X → X → Prop) (terminals : List X), terminals.Nodup ∧\n            ∀ selected : Finset X,\n              (∀ other : Finset X, other.card = selected.card →\n                GrinbergLiber.score tree leaf φ other ≤ GrinbergLiber.score tree leaf φ selected) ↔\n              GrinbergLiber.HasLinkage arc terminals selected\n",
+    "state": "preparing",
+    "target_digest": "6f761bd740ebed48f5f3875e5758816786e9d065b5450749fbd52eb0f64a7199"
+  },
+  "target_id": "proposition"
+}
