@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120331-28C0-GrinbergLiberStrictLinkingGreedoid",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be a finite rooted tree with root $r$, let $X$ be any subset of its leaves, and let $X(e)$ be the leaves in $X$ whose path from $r$ traverses the edge $e$. Let $\\Gamma$ be a totally ordered abelian group. For each edge $e$, take a discretely concave function $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$. For $Y\\subseteq X$ set\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E(T)}\\phi_e(|Y\\cap X(e)|).$$\nLet $\\mathcal M_\\phi$ consist of the subsets $Y\\subseteq X$ that maximize $\\Psi_\\phi$ among all subsets of size $|Y|$. Is $\\mathcal M_\\phi$ always a linking greedoid in the sense of Korte, Lovász and Schrader? That is, is there a digraph with vertex set exactly $X$ and an ordered list of distinct terminals such that, for every $Y\\subseteq X$, membership in $\\mathcal M_\\phi$ is equivalent to the existence of a linkage from $Y$ onto the first $|Y|$ terminals?",
+          "title": "Are concave phylogenetic maximizers a strict linking greedoid? (Grinberg–Liber, Question 6.1)",
+          "value": "The question asks whether one digraph on the leaf set can realize all cardinality layers at once, extending the rational matrix representation in Theorem 1.1 to an ordered system of vertex-disjoint paths."
+        },
+        "zh": {
+          "statement": "设 $T$ 是以 $r$ 为根的有限有根树，$X$ 是其叶集的任意子集，$X(e)$ 是 $X$ 中从根出发的路径经过边 $e$ 的叶。设 $\\Gamma$ 是全序阿贝尔群。对每条边 $e$，取离散凹函数 $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$。对 $Y\\subseteq X$ 定义\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E(T)}\\phi_e(|Y\\cap X(e)|).$$\n令 $\\mathcal M_\\phi$ 由在所有同基数子集中使 $\\Psi_\\phi$ 取最大值的 $Y\\subseteq X$ 组成。$\\mathcal M_\\phi$ 是否总是 Korte、Lovász 和 Schrader 意义下的连结贪婪拟阵？即，是否存在顶点集恰为 $X$ 的有向图及一个由互异终点组成的有序列表，使得对每个 $Y\\subseteq X$，$Y$ 属于 $\\mathcal M_\\phi$ 当且仅当存在从 $Y$ 到列表前 $|Y|$ 个终点的连结？",
+          "title": "凹系统发育函数的最大化集合是否构成严格连结贪婪拟阵？（Grinberg–Liber 问题 6.1）",
+          "value": "问题考察能否用叶集上的同一个有向图，通过有序终点和顶点不交路径同时表示所有基数层的最大化集合。论文定理 1.1 已给出有理矩阵表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darij Grinberg",
+          "Benjamin Liber"
+        ],
+        "locator": "arXiv:2612.02365v1, §6, Question 6.1, p. 32. Setup and equations (1)–(2), pp. 3–4. Example 1.2, pp. 5–6.",
+        "path": "README.md",
+        "prior_credit": "Grinberg and Liber posed Question 6.1 and provide the four-leaf instance in Example 1.2. The strict-linkage obstruction using that instance is recorded in the Omega Institute’s TrureTuring dossier at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "26c3bb0434c63c75aa43a309a36116cf7c5b9e27",
+        "sha256": "a8818e02a25fc608933d87f4636287a6789a291a5ec05268f60620f1316b5683"
+      },
+      "state": "preparing",
+      "target_digest": "6f761bd740ebed48f5f3875e5758816786e9d065b5450749fbd52eb0f64a7199"
+    }
+  }
 }
