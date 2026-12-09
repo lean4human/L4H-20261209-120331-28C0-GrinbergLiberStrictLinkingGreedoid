@@ -24,6 +24,30 @@
           "value": "问题考察能否用叶集上的同一个有向图，通过有序终点和顶点不交路径同时表示所有基数层的最大化集合。论文定理 1.1 已给出有理矩阵表示。"
         }
       },
+      "review": {
+        "boundary_cases": "Branches without chosen leaves contribute phi_e(0) and impose no interior inequalities. The empty set has the empty linkage. The full set is always a maximizer and forces the distinct terminal list to enumerate the ground set in any representation.",
+        "correspondence": {
+          "conclusion": "For each admissible instance, one digraph on the entire ground set and one distinct ordered terminal list must yield an if and only if between maximization and linkage for every subset.",
+          "correspondence": "Orienting a tree toward its root gives exactly the parent description. The chosen-leaf embedding identifies each finite subset with its image, the bounded score ignores extensions of the edge functions, and paths ordered by their endpoints witness precisely the directed linkages to the terminal prefix.",
+          "definitions": "The finite parent map represents the rooted tree. Non-root vertices index edges, iterates count the chosen descendants, and score adds their edge contributions. Linkages use directed paths on the chosen leaves and the appropriate terminal prefix.",
+          "hypotheses": "The vertex and ground types are finite. The ground type embeds in the tree leaves. The value group is totally ordered compatibly with translation, and each edge function satisfies (1) at every interior count of its descendant interval.",
+          "reviewer": "site-review-oqvr2In5pTDSckkkbL6U06m2_GCFUJIb6tF7w3IssaI",
+          "scope": "This covers the strict same-ground-set representation in Question 6.1. The separate plabic-network questions and the field bounds in Question 6.2 concern other representations. Theorem 1.1 supplies rational positive matrices.",
+          "source_statement": "Grinberg and Liber ask whether the entire family M_phi is a linking greedoid in arXiv:2612.02365v1, Section 6, Question 6.1, page 32. Section 1, pages 3–4, supplies the setup and equations (1)–(2)."
+        },
+        "dependencies": "The target uses the frozen Mathlib imports for finite sums, finite types, lists and iterates. The full-vertex convention is supported by the pinned dossier's record of excerpts from Korte, Lovász and Schrader, pages 53 and 137. The complete typeset textbook sections were unavailable during review.",
+        "domains": "The source has finite rooted trees, arbitrary chosen leaf subsets and totally ordered abelian values. Finite vertex and ground types, a leaf embedding and a translation-invariant linear order preserve those domains.",
+        "evidence": {
+          "audit_sha256": "ccea5fc3f9330681522b233f5e2cd89878ae4dcdb4b71f02c2e0756de73fac16",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e19d67a01ef937b150cd696c6aa5b16ca3dbd04e190a91ef49b6de6040bf1c6"
+        },
+        "nonvacuity": "The paper's Example 1.2 gives an admissible integer-valued four-leaf instance. Its same-group pairs fail to maximize and all triples maximize. The layers therefore impose substantive conditions on a common terminal order and arc relation.",
+        "preparer": "site-publication-26c3bb0434c63c75aa43a309a36116cf7c5b9e27",
+        "reviewer": "site-review-oqvr2In5pTDSckkkbL6U06m2_GCFUJIb6tF7w3IssaI",
+        "source_sha256": "a8818e02a25fc608933d87f4636287a6789a291a5ec05268f60620f1316b5683",
+        "target_digest": "6f761bd740ebed48f5f3875e5758816786e9d065b5450749fbd52eb0f64a7199"
+      },
       "source": {
         "authors": [
           "Darij Grinberg",
@@ -35,7 +59,7 @@
         "revision": "26c3bb0434c63c75aa43a309a36116cf7c5b9e27",
         "sha256": "a8818e02a25fc608933d87f4636287a6789a291a5ec05268f60620f1316b5683"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f761bd740ebed48f5f3875e5758816786e9d065b5450749fbd52eb0f64a7199"
     }
   }
