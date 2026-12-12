@@ -9,8 +9,6 @@ import Mathlib.Order.Lattice
 
 open scoped BigOperators
 
-set_option autoImplicit false
-
 universe u v w
 
 namespace GrinbergLiberAdapter
